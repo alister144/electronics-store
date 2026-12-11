@@ -915,3 +915,39 @@ main { flex: 1 0 auto; }
 .passport-stage.is-low .callout-3 { top: 79%; }
 @media (max-width: 640px) { .passport-stage.is-low .callout-3 { top: auto; } }
 .sale-until { flex-basis: 100%; font-size: .9375rem; font-weight: 600; color: var(--ink-2); }
+
+/* ---------- Типографічна шкала: 13 / 14 / 16 / 18 / 20 / 24 / 32 ---------- */
+/* Кошик: назва і сума рядка одного розміру; другорядне — 14; підсумок — 24 */
+.cart-row .price { font-size: 1rem; }
+.cart-row .stepper button { font-size: 1rem; }
+.free-ship { font-size: .875rem; }
+.total-row > span:first-child { font-size: 1rem; font-weight: 500; }
+.drawer-foot .note { font-size: .875rem; }
+.drawer-actions .btn-sm { font-size: 1rem; }
+
+@media (max-width: 640px) {
+  .card-title { font-size: 1.125rem; }
+  .card .price, .card-foot .price { font-size: 1.25rem; }
+  .card-short { font-size: .875rem; }
+  .card-meta, .stock { font-size: .8125rem; }
+  .btn-sm { font-size: .875rem; }
+  .step h3, .service h3 { font-size: 1.125rem; }
+  .step-num { font-size: 1rem; }
+  .hero-facts li { font-size: .875rem; }
+  .hero-facts strong { font-size: 1.25rem; line-height: 1.2; }
+  .pf-old, .open-status, .breadcrumbs { font-size: .875rem; }
+  .pd-details h2 { font-size: 1.25rem; }
+  .pd-desc h3 { font-size: 1.125rem; }
+  .pd-short { font-size: 1rem; }
+  .pd-price .price-old { font-size: 1rem; }
+  .stepper button { font-size: 1.125rem; }
+  .deal-until time { font-size: 1.25rem; }
+  .deal .h2 { font-size: 1.25rem; }
+  .lead { font-size: 1.125rem; }
+  .save-tag, .sale-until { font-size: .875rem; }
+  .box-list li { font-size: .875rem; }
+  .spec-table th, .spec-table td { font-size: .875rem; }
+  .step p, .service p { font-size: .875rem; }
+  .trade-list li span, .trade-list .sum { font-size: .875rem; }
+  .pd-meta .mono { font-size: .8125rem; }
+}
