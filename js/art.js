@@ -21,6 +21,23 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
 
+  // Відносна яскравість за WCAG — для перевірки контрасту корпусу з фоном
+  function relLum(hex) {
+    const [r, g, b] = hexToRgb(hex).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  // Усі фони ілюстрацій мають яскравість близько 0.78; якщо корпус з ним зливається (< 3:1), додаємо контур
+  const BG_LUM = 0.78;
+  const needsEdge = c => {
+    const l = relLum(c);
+    return (Math.max(l, BG_LUM) + 0.05) / (Math.min(l, BG_LUM) + 0.05) < 3;
+  };
+  const edgeFilter = id => `<filter id="e${id}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.4" result="d"/>
+      <feFlood flood-color="#6B6E74"/><feComposite in2="d" operator="in" result="o"/>
+      <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>`;
+
   function defs(id, c) {
     return `<defs>
       <linearGradient id="b${id}" x1="0" y1="0" x2="1" y2="1">
@@ -256,6 +273,8 @@
     const body = fn.call(draw, id, color);
     const safe = String(label || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     const a11y = label ? `role="img" aria-label="${safe}"` : 'aria-hidden="true"';
-    return `<svg class="device-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" ${a11y} focusable="false">${defs(id, color)}${body}</svg>`;
+    const edge = needsEdge(color);
+    const content = edge ? `<defs>${edgeFilter(id)}</defs><g filter="url(#e${id})">${body}</g>` : body;
+    return `<svg class="device-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" ${a11y} focusable="false">${defs(id, color)}${content}</svg>`;
   };
 })();

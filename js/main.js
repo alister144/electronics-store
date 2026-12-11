@@ -41,7 +41,6 @@
   }
 
   function productCard(p, i, omit) {
-    const cat = catById(p.cat);
     const url = `product.html?id=${encodeURIComponent(p.id)}`;
     return `<li data-reveal style="--i:${i % 4}">
       <article class="card" data-id="${p.id}">
@@ -49,7 +48,7 @@
           ${badges(p, omit)}${window.deviceArt(p.art, p.colors[0].hex)}
         </a>
         <div class="card-body">
-          <div class="card-meta"><span>${esc(cat ? cat.name : '')}</span><span class="stock stock-${p.stock}">${stockShort[p.stock]}</span></div>
+          <div class="card-meta"><span class="stock stock-${p.stock}">${stockShort[p.stock]}</span></div>
           <h3 class="card-title"><a href="${url}">${esc(p.name)}</a></h3>
           <p class="card-short">${esc(p.short)}</p>
           <ul class="chips" aria-label="Ключові характеристики">${p.keys.map(k => `<li>${esc(k)}</li>`).join('')}</ul>
@@ -162,7 +161,7 @@
       <p class="free-ship">${left > 0 ? `До безкоштовної доставки залишилось <b>${fmt(left)}</b>` : '<b>Доставка безкоштовна</b> для цього кошика'}</p>
       <div class="ship-bar" aria-hidden="true"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>
       <div class="total-row"><span>Разом, ${count} ${plural(count, 'товар', 'товари', 'товарів')}</span><span class="price">${fmt(total)}</span></div>
-      <div class="note">${icons.info}<span>Оформлення замовлень вимкнено: оплата та особисті дані не запитуються.</span></div>
+      <div class="note">${icons.info}<span>Оформлення замовлень вимкнено.</span></div>
       <div class="drawer-actions">
         <button class="btn btn-ghost btn-sm" type="button" data-clear-cart>Очистити кошик</button>
         <button class="btn btn-dark btn-sm" type="button" data-close-cart>Продовжити покупки</button>
@@ -230,6 +229,16 @@
     } catch (e) {
       const d = new Date();
       return { day: d.getDay(), h: d.getHours() + d.getMinutes() / 60 };
+    }
+  }
+  function kyivDate() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+      const get = t => +parts.find(p => p.type === t).value;
+      return { y: get('year'), m: get('month'), d: get('day') };
+    } catch (e) {
+      const d = new Date();
+      return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() };
     }
   }
   function renderOpenStatus() {
@@ -346,6 +355,17 @@
     const maxOff = Math.max(0, ...PRODUCTS.map(discount));
     document.querySelectorAll('[data-max-discount]').forEach(el => {
       if (maxOff) el.textContent = `−${maxOff}%`;
+    });
+
+    // Скільки днів лишилося до кінця знижок (за київською датою)
+    document.querySelectorAll('[data-deal-end]').forEach(t => {
+      const out = t.parentElement.querySelector('[data-days-left]');
+      const [y, m, d] = t.getAttribute('datetime').split('-').map(Number);
+      const k = kyivDate();
+      const left = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(k.y, k.m - 1, k.d)) / 864e5);
+      if (!out || left < 0) return;
+      out.textContent = left === 0 ? 'останній день' : `ще ${left} ${plural(left, 'день', 'дні', 'днів')}`;
+      out.hidden = false;
     });
 
     // Плитки категорій з ілюстраціями та кількістю
