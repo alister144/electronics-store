@@ -17,7 +17,7 @@
 :root {
   --bg: #F1EFE9;
   --bg-alt: #E8E5DC;
-  --space-section: clamp(3rem, 1.75rem + 3.2vw, 4.75rem);
+  --space-section: clamp(3rem, 1.75rem + 2.2vw, 3.75rem);
   --media: #E9E6DF;
   --tint-screen: #DFE5EA; --tint-wear: #EEE3D8; --tint-extra: #E1E7DB; /* фони груп категорій */ /* єдиний фон ілюстрацій товарів і категорій */
   --surface: #FBFAF7;
