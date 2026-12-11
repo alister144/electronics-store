@@ -62,8 +62,16 @@
   /* ---------- Кошик (лише демонстрація, дані зберігаються в браузері) ---------- */
   function loadCart() {
     try {
+      // Дані з localStorage вважаємо ненадійними: інші сайти на тому ж домені github.io мають до них доступ
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      return Array.isArray(raw) ? raw.filter(it => byId(it.id)) : [];
+      if (!Array.isArray(raw)) return [];
+      return raw.slice(0, 50).map(it => {
+        const p = it && typeof it.id === 'string' ? byId(it.id) : null;
+        if (!p) return null;
+        const c = Number.isInteger(it.c) && it.c >= 0 && it.c < p.colors.length ? it.c : 0;
+        const q = Number.isInteger(it.q) ? Math.min(Math.max(it.q, 1), 9) : 1;
+        return { id: p.id, c, q };
+      }).filter(Boolean);
     } catch (e) { return []; }
   }
   let cart = loadCart();
@@ -230,8 +238,21 @@
       el.classList.toggle('is-closed', !open);
       el.textContent = open ? `Відчинено до ${c}:00` : (h < o ? `Зачинено, відкриємось о ${o}:00` : 'Зачинено до завтра');
     });
-    document.querySelectorAll('.hours tr[data-days]').forEach(tr => {
-      tr.classList.toggle('is-today', tr.dataset.days.split(',').map(Number).includes(day));
+    // Тижневий графік на сторінці контактів: сьогоднішній день і позначка поточного часу
+    document.querySelectorAll('.week li[data-day]').forEach(li => {
+      const today = +li.dataset.day === day;
+      li.classList.toggle('is-today', today);
+      li.querySelectorAll('.now, .today-label').forEach(el => el.remove());
+      if (!today) { li.removeAttribute('aria-current'); return; }
+      li.setAttribute('aria-current', 'date');
+      li.querySelector('.wd').insertAdjacentHTML('afterend', '<span class="visually-hidden today-label">, сьогодні</span>');
+      if (h >= 8 && h <= 22) {
+        const mark = document.createElement('i');
+        mark.className = 'now';
+        mark.style.setProperty('--t', h.toFixed(2));
+        mark.title = 'Зараз';
+        li.querySelector('.track').append(mark);
+      }
     });
   }
 
@@ -240,6 +261,7 @@
     buildDrawer();
     renderCart();
     renderOpenStatus();
+    setInterval(renderOpenStatus, 60000);
 
     // Мобільне меню
     const toggle = document.querySelector('.nav-toggle');

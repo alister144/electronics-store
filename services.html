@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Сервіс: доставка, оплата, гарантія, обмін — Кремній</title>
   <meta name="description" content="Умови доставки, оплати, гарантії, налаштування техніки та калькулятор обміну в магазині «Кремній».">
   <meta name="theme-color" content="#F1EFE9">
@@ -108,7 +110,7 @@
       <section class="panel" id="trade-in" aria-labelledby="trade-in-title" data-reveal>
         <h2 id="trade-in-title">Обмін старої техніки</h2>
         <p>Приймаємо пристрої будь-яких брендів у рахунок нової покупки. Оберіть параметри, щоб побачити орієнтовну суму.</p>
-        <form class="calc" id="trade-calc" onsubmit="return false">
+        <form class="calc" id="trade-calc">
           <label>Тип пристрою
             <select class="select" id="tc-type">
               <option value="phone">Смартфон</option>

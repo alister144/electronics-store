@@ -18,6 +18,8 @@
       const lo = K.fmt(round100(v * 0.9)).replace(' ₴', '');
       out.textContent = `${lo}–${K.fmt(round100(v * 1.1))}`;
     }
+    const form = document.getElementById('trade-calc');
+    if (form) form.addEventListener('submit', e => e.preventDefault());
     if (type && age && cond && out) {
       [type, age, cond].forEach(el => el.addEventListener('change', calc));
       calc();

@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){var s=location.pathname.split('/')[1];if(/github\.io$/.test(location.hostname)&&s){document.write('<base href="/'+s+'/">');}})();</script>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-ztuivvgktcQrONktJ8+eJE8cLx5uxsZq+h3HKpZ4kAU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>(function(){var s=location.pathname.split('/')[1];if(/\.github\.io$/.test(location.hostname)&&/^[A-Za-z0-9._-]+$/.test(s)){document.write('<base href="/'+s+'/">');}})();</script>
   <title>Сторінку не знайдено — Кремній</title>
   <meta name="description" content="Сторінку не знайдено.">
   <meta name="theme-color" content="#F1EFE9">

@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Контакти — Кремній</title>
   <meta name="description" content="Адреса, телефон, пошта та графік роботи магазину «Кремній» у Києві.">
   <meta name="theme-color" content="#F1EFE9">
@@ -36,38 +38,27 @@
     <div class="container">
       <nav class="breadcrumbs" aria-label="Навігаційний ланцюжок"><ol><li><a href="index.html">Головна</a></li><li><span aria-current="page">Контакти</span></li></ol></nav>
       <h1>Контакти</h1>
-      <p class="lead">Шоурум і сервісний центр в одному приміщенні. Приходьте подивитися техніку наживо або зателефонуйте: консультант допоможе з вибором.</p>
+      <p class="lead">Шоурум і сервісний центр працюють в одному приміщенні. Найшвидше — зателефонувати: консультант підкаже, чи є модель у наявності, і відкладе її для вас.</p>
     </div>
   </section>
-  <section class="section-tight" style="padding-top:0" aria-label="Основні контакти">
-    <div class="container">
-      <ul class="contact-grid">
-        <li class="contact-card" data-reveal style="--i:0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><h2>Адреса</h2><p>Київ, вул. Кремнієва, 14</p><small>Перший поверх, вхід з вулиці</small></li>
-        <li class="contact-card" data-reveal style="--i:1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><h2>Телефон</h2><p><a href="tel:+380440001234">+380 44 000 12 34</a></p><small>Консультації в робочий час</small></li>
-        <li class="contact-card" data-reveal style="--i:2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><h2>Пошта</h2><p><a href="mailto:hello@kremnii.example">hello@kremnii.example</a></p><small>Відповідаємо протягом робочого дня</small></li>
-        <li class="contact-card" data-reveal style="--i:3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2>Зараз</h2><p class="open-status" data-open-status style="font-size:.9375rem">Графік роботи</p><small>За київським часом</small></li>
-      </ul>
-    </div>
-  </section>
-  <section class="section-tight" aria-labelledby="hours-title">
-    <div class="container visit">
-      <div class="panel" data-reveal>
-        <h2 id="hours-title">Графік роботи</h2>
-        <table class="hours" style="margin-top:1rem">
-          <tbody>
-            <tr data-days="1,2,3,4,5"><td>Понеділок – п’ятниця</td><td>10:00–20:00</td></tr>
-            <tr data-days="6"><td>Субота</td><td>10:00–18:00</td></tr>
-            <tr data-days="0"><td>Неділя</td><td>11:00–17:00</td></tr>
-          </tbody>
-        </table>
-        <h2 style="margin-top:2rem">Як дістатися</h2>
-        <ul class="info-list" style="margin-top:1rem">
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 16V8l4.5 6 4.5-6v8"/></svg></span><div><b>Метро</b><span>15 хвилин пішки від найближчої станції або 5 хвилин автобусом.</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg></span><div><b>Паркування</b><span>Безкоштовна парковка для покупців у дворі будинку.</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><div><b>Самовивіз</b><span>Замовлення готові до видачі через 2 години після оформлення.</span></div></li>
-        </ul>
+
+  <section class="contact-top container" aria-label="Як з нами звʼязатися">
+    <dl class="sheet">
+      <div class="sheet-row">
+        <dt>Телефон</dt>
+        <dd><a class="big-phone" href="tel:+380440001234">+380 44 000 12 34</a><span>Консультації та вибір техніки в робочий час</span></dd>
       </div>
-      <div data-reveal style="align-self:center"><div class="map"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема розташування магазину на вулиці Кремнієвій" xmlns="http://www.w3.org/2000/svg">
+      <div class="sheet-row">
+        <dt>Адреса</dt>
+        <dd><span class="sheet-value">Київ, вул. Кремнієва, 14</span><span>Шоурум на першому поверсі, вхід з вулиці</span></dd>
+      </div>
+      <div class="sheet-row">
+        <dt>Пошта</dt>
+        <dd><a class="sheet-value sheet-link" href="mailto:hello@kremnii.example">hello@kremnii.example</a><span>Відповідаємо протягом робочого дня</span></dd>
+      </div>
+    </dl>
+    <figure class="map-figure" data-reveal>
+      <div class="map"><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема розташування магазину на вулиці Кремнієвій" xmlns="http://www.w3.org/2000/svg">
   <rect width="600" height="420" fill="#E4E1D7"/>
   <path d="M430 0 C400 90 470 160 440 250 C415 330 470 380 455 420 H600 V0 Z" fill="#BCD0D8"/>
   <path d="M0 330 C120 300 220 360 330 330 C390 315 420 300 445 290" fill="none" stroke="#BCD0D8" stroke-width="34"/>
@@ -92,22 +83,43 @@
   <circle class="map-pulse" cx="245" cy="196" r="26" fill="#FF4F12" opacity=".35"/>
   <g class="map-pin" transform="translate(245 196)"><path d="M0 0 C-14 -16 -20 -26 -20 -36 a20 20 0 0 1 40 0 C20 -26 14 -16 0 0 Z" fill="#FF4F12" stroke="#16181B" stroke-width="2"/><circle cy="-36" r="7" fill="#16181B"/></g>
   <text x="270" y="166" font-family="Unbounded, sans-serif" font-size="13" font-weight="600" fill="#16181B">Кремній</text>
-</svg></div><p class="muted" style="margin:.75rem .25rem 0;font-size:.9375rem">Схема умовна. Вхід до магазину з боку вулиці Кремнієвій.</p></div>
+</svg></div>
+      <figcaption>Схема умовна. Вхід до магазину з боку вулиці Кремнієвої.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section contact-lower container" aria-label="Графік і дорога">
+    <div class="hours-block" data-reveal>
+      <div class="block-head">
+        <h2 id="hours-title">Графік роботи</h2>
+        <p class="open-status" data-open-status>За київським часом</p>
+      </div>
+      <div class="week-axis" aria-hidden="true"><span style="--h:8">8:00</span><span style="--h:12">12:00</span><span style="--h:16">16:00</span><span style="--h:20">20:00</span></div>
+      <ol class="week" aria-labelledby="hours-title"><li data-day="1"><span class="wd" aria-hidden="true">Пн</span><span class="visually-hidden">Понеділок</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:20"></span></span><span class="hrs">10:00–20:00</span></li><li data-day="2"><span class="wd" aria-hidden="true">Вт</span><span class="visually-hidden">Вівторок</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:20"></span></span><span class="hrs">10:00–20:00</span></li><li data-day="3"><span class="wd" aria-hidden="true">Ср</span><span class="visually-hidden">Середа</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:20"></span></span><span class="hrs">10:00–20:00</span></li><li data-day="4"><span class="wd" aria-hidden="true">Чт</span><span class="visually-hidden">Четвер</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:20"></span></span><span class="hrs">10:00–20:00</span></li><li data-day="5"><span class="wd" aria-hidden="true">Пт</span><span class="visually-hidden">Пʼятниця</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:20"></span></span><span class="hrs">10:00–20:00</span></li><li data-day="6"><span class="wd" aria-hidden="true">Сб</span><span class="visually-hidden">Субота</span><span class="track" aria-hidden="true"><span class="bar" style="--from:10;--to:18"></span></span><span class="hrs">10:00–18:00</span></li><li data-day="0"><span class="wd" aria-hidden="true">Нд</span><span class="visually-hidden">Неділя</span><span class="track" aria-hidden="true"><span class="bar" style="--from:11;--to:17"></span></span><span class="hrs">11:00–17:00</span></li></ol>
+      <p class="week-note">Час київський. У державні свята графік може змінюватися.</p>
+    </div>
+    <div class="route" data-reveal style="--i:1">
+      <h2>Як дістатися</h2>
+      <h3>Метро</h3>
+      <p>15 хвилин пішки від найближчої станції або 5 хвилин автобусом до зупинки «Кремнієва».</p>
+      <h3>Автомобілем</h3>
+      <p>Безкоштовна парковка для покупців у дворі будинку, заїзд з вулиці Кремнієвої.</p>
+      <h3>Самовивіз</h3>
+      <p>Замовлення готове до видачі через 2 години. Назвіть консультанту номер телефону, на який його оформлювали.</p>
     </div>
   </section>
-  <section class="section" style="padding-top:clamp(1.5rem,3vw,2.5rem)" aria-labelledby="dept-title">
+
+  <section class="section" style="padding-top:0" aria-labelledby="dept-title">
     <div class="container">
-      <div class="panel" data-reveal>
-        <h2 id="dept-title">Відділи</h2>
-        <p>Напишіть одразу потрібному відділу, щоб отримати відповідь швидше.</p>
-        <ul class="dept-list">
-          <li><span>Консультації та вибір техніки</span><a class="link" href="mailto:hello@kremnii.example">hello@kremnii.example</a></li>
-          <li><span>Сервіс і гарантія</span><a class="link" href="mailto:service@kremnii.example">service@kremnii.example</a></li>
-          <li><span>Обмін техніки</span><a class="link" href="mailto:trade@kremnii.example">trade@kremnii.example</a></li>
-          <li><span>Співпраця та корпоративні клієнти</span><a class="link" href="mailto:partners@kremnii.example">partners@kremnii.example</a></li>
-        </ul>
-        <p class="note" style="color:#4A3A10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>На сайті немає форм зворотного зв’язку: це навчальний проєкт, і ми не збираємо персональних даних.</span></p>
-      </div>
+      <h2 id="dept-title">Кому написати</h2>
+      <p class="muted" style="margin-top:.75rem;max-width:56ch">Лист одразу потрібному відділу отримає відповідь швидше.</p>
+      <dl class="depts">
+        <div><dt>Консультації</dt><dd class="dept-what">Підбір техніки, наявність і ціни</dd><dd><a class="link" href="mailto:hello@kremnii.example">hello@kremnii.example</a></dd></div>
+        <div><dt>Сервіс і гарантія</dt><dd class="dept-what">Діагностика, ремонт, гарантійні випадки</dd><dd><a class="link" href="mailto:service@kremnii.example">service@kremnii.example</a></dd></div>
+        <div><dt>Обмін техніки</dt><dd class="dept-what">Попередня оцінка вашого пристрою</dd><dd><a class="link" href="mailto:trade@kremnii.example">trade@kremnii.example</a></dd></div>
+        <div><dt>Співпраця</dt><dd class="dept-what">Корпоративні закупівлі та партнерство</dd><dd><a class="link" href="mailto:partners@kremnii.example">partners@kremnii.example</a></dd></div>
+      </dl>
+      <p class="muted" style="margin-top:1.5rem;font-size:.9375rem">Форм зворотного звʼязку на сайті немає: це навчальний проєкт, і персональні дані не збираються.</p>
     </div>
   </section>
 </main>
