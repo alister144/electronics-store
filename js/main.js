@@ -341,10 +341,10 @@
     // Синхронізація кошика між вкладками
     window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { cart = loadCart(); renderCart(); } });
 
-    // Картки «вибору місяця» та знижок на головній
+    // Картки «Наш вибір» і знижок на головній
     document.querySelectorAll('[data-products]').forEach(list => {
       const ids = list.dataset.products === 'sale'
-        ? PRODUCTS.filter(p => p.oldPrice && !(window.KREMNII_FEATURED || []).includes(p.id)).map(p => p.id)
+        ? PRODUCTS.filter(p => p.oldPrice && !(window.KREMNII_FEATURED || []).includes(p.id)).sort((a, b) => discount(b) - discount(a)).map(p => p.id)
         : list.dataset.products.split(',');
       const omit = list.dataset.omitBadge;
       const html = ids.map(byId).filter(Boolean).map((p, i) => productCard(p, i, omit)).join('');

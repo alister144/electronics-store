@@ -18,7 +18,8 @@
   --bg: #F1EFE9;
   --bg-alt: #E8E5DC;
   --space-section: clamp(3rem, 1.75rem + 3.2vw, 4.75rem);
-  --media: #E9E6DF; /* єдиний фон ілюстрацій товарів і категорій */
+  --media: #E9E6DF;
+  --tint-screen: #DFE5EA; --tint-wear: #EEE3D8; --tint-extra: #E1E7DB; /* фони груп категорій */ /* єдиний фон ілюстрацій товарів і категорій */
   --surface: #FBFAF7;
   --ink: #16181B;
   --ink-2: #4A4D53;
@@ -246,7 +247,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
 .passport-lines path { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .passport-lines circle { fill: var(--accent); stroke: var(--ink); stroke-width: 1.4; }
 .callout {
-  position: absolute; max-width: 44%;
+  position: absolute; max-width: 44%; margin: 0;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm);
   padding: .45rem .7rem; box-shadow: 0 6px 16px -10px rgba(22, 24, 27, .35);
 }
@@ -280,6 +281,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
 /* ---------- Картка товару ---------- */
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); list-style: none; }
 .product-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.product-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card {
   position: relative; display: flex; flex-direction: column; height: 100%;
   background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: .55rem;
@@ -402,7 +404,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
 .visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
 .visit-info { display: flex; flex-direction: column; gap: 1.25rem; }
 .info-list { list-style: none; display: grid; gap: 1rem; }
-.info-list li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; align-items: start; }
+.info-list li { display: grid; grid-template-columns: 44px 1fr; gap: .9rem; align-items: center; }
 .info-list .ico { width: 44px; height: 44px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
 .info-list .ico svg { width: 22px; height: 22px; }
 .info-list b { display: block; font-weight: 600; }
@@ -688,7 +690,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
   .passport-lines path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.1s var(--ease) forwards; animation-delay: calc(.35s + var(--i, 0) * .18s); }
   .passport-lines circle { opacity: 0; animation: fade .4s ease forwards; animation-delay: calc(.3s + var(--i, 0) * .18s); }
   .callout { opacity: 0; transform: translateY(6px); animation: rise .5s var(--ease) forwards; animation-delay: calc(.9s + var(--i, 0) * .18s); }
-  .passport-stage .device-art { animation: float-in .9s var(--ease) both; }
+  .passport-view { animation: float-in .9s var(--ease) both; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fade { to { opacity: 1; } }
   @keyframes rise { to { opacity: 1; transform: none; } }
@@ -701,7 +703,7 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
 
 /* ---------- Адаптивність ---------- */
 @media (max-width: 1180px) {
-  .product-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-grid.cols-4, .product-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
@@ -739,12 +741,13 @@ h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 650; letter-spacing: -0.
   .hero-actions .btn { flex: 1 1 100%; }
   .cat-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .cat-grid li { flex: 0 0 42%; scroll-snap-align: start; }
-  .product-grid.cols-4, .service-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .product-grid.cols-4, .product-grid.cols-3, .service-grid, .steps { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* виноски під ілюстрацією на телефоні */
   .passport-lines { display: none; }
   .passport-stage { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-  .passport-stage .device-art { position: static; grid-column: 1 / -1; width: 100%; }
+  .passport-view { position: relative; inset: auto; grid-column: 1 / -1; }
+  .passport-stage .device-art { position: relative; left: auto; top: auto; display: block; width: 100%; }
   .callout { position: static; max-width: none; }
   .tools-row .field, .tools-row .search { width: 100%; }
   .tools-row .select { flex: 1; }
@@ -848,9 +851,9 @@ main { flex: 1 0 auto; }
 .deal-max span { white-space: nowrap; }
 
 /* Категорії: три ширші групи — спільний фон і більший проміжок між групами */
-.cat-grid li[data-group="screen"] { --g: #DFE5EA; }
-.cat-grid li[data-group="wear"] { --g: #EEE3D8; }
-.cat-grid li[data-group="extra"] { --g: #E1E7DB; }
+.cat-grid li[data-group="screen"] { --g: var(--tint-screen); }
+.cat-grid li[data-group="wear"] { --g: var(--tint-wear); }
+.cat-grid li[data-group="extra"] { --g: var(--tint-extra); }
 @media (min-width: 901px) {
   .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) .75rem repeat(2, minmax(0, 1fr)) .75rem repeat(2, minmax(0, 1fr)); }
   .cat-grid li:nth-child(4) { grid-column: 5; }
@@ -862,3 +865,53 @@ main { flex: 1 0 auto; }
   .cat-grid li:nth-child(4), .cat-grid li:nth-child(6) { margin-left: .75rem; }
 }
 @media (max-width: 640px) { .cat-grid li { flex-basis: 42%; } }
+
+/* ---------- Вітрина на головній ---------- */
+.passport { transition: background-color .5s var(--ease); }
+.showcase[data-group="screen"] .passport { background: var(--tint-screen); }
+.showcase[data-group="wear"] .passport { background: var(--tint-wear); }
+.showcase[data-group="extra"] .passport { background: var(--tint-extra); }
+.passport-view { position: absolute; inset: 0; overflow: hidden; border-radius: var(--r-lg); }
+.passport-stage .device-art { transition: transform .55s var(--ease); }
+.passport-stage.is-zoom .device-art { transform: scale(1.75); }
+.passport-lines, .callout { transition: filter .3s var(--ease), border-color .3s var(--ease); }
+.passport-stage.is-zoom .passport-lines { filter: opacity(0); }
+.passport-stage.is-zoom .callout:not(.is-active) { filter: opacity(0); }
+.showcase.is-enhanced .callout { cursor: zoom-in; }
+.callout.is-active { border-color: var(--ink); }
+.pf-old { margin-right: .5rem; font-size: .9375rem; font-weight: 400; color: var(--ink-2); }
+
+.showcase-bar { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.showcase-tabs { position: relative; display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; min-width: 0; }
+.showcase-tabs [role="tab"] {
+  position: relative; overflow: hidden; font: inherit; font-size: .9375rem; font-weight: 600; color: var(--ink);
+  padding: .45rem .95rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.showcase-tabs [role="tab"]:hover { border-color: var(--ink); }
+.showcase-tabs [aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-dark); }
+.showcase-tabs [role="tab"]:focus-visible, .showcase-pause:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+/* смужка часу до наступної моделі; призупиняється при наведенні й фокусі */
+.showcase-tabs .is-running::after {
+  content: ""; position: absolute; left: .95rem; right: .95rem; bottom: .2rem; height: 2px; border-radius: 2px;
+  background: var(--accent); transform-origin: left; animation: sc-progress 7s linear forwards;
+}
+.showcase.is-paused .is-running::after, .showcase.is-hidden .is-running::after { animation-play-state: paused; }
+@keyframes sc-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.showcase-pause {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+}
+.showcase-pause svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.showcase-pause .i-play { display: none; }
+@media (max-width: 640px) {
+  .passport-view { position: relative; inset: auto; grid-column: 1 / -1; }
+  .passport-stage { align-content: start; }
+  .passport-stage.is-zoom .callout:not(.is-active) { filter: none; }
+  .showcase-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+  .showcase-tabs::-webkit-scrollbar { display: none; }
+  .showcase-tabs [role="tab"] { flex: none; font-size: .875rem; padding: .4rem .8rem; }
+}
+.passport-stage.is-low .callout-3 { top: 79%; }
+@media (max-width: 640px) { .passport-stage.is-low .callout-3 { top: auto; } }
+.sale-until { flex-basis: 100%; font-size: .9375rem; font-weight: 600; color: var(--ink-2); }

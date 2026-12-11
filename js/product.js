@@ -47,13 +47,13 @@
         </div>
 
         <div class="pd-info">
-          <div class="pd-meta"><span>${K.esc(p.brand)}</span><span class="stock stock-${p.stock}">${K.stockLabel[p.stock]}</span><span class="mono">Код: KR-${String(idx).padStart(4, '0')}</span></div>
+          <div class="pd-meta"><span class="stock stock-${p.stock}">${K.stockLabel[p.stock]}</span><span class="mono">Код: KR-${String(idx).padStart(4, '0')}</span></div>
           <h1>${K.esc(p.name)}</h1>
           <p class="pd-short">${K.esc(p.short)}</p>
 
           <div class="pd-price">
             <span class="price">${K.fmt(p.price)}</span>
-            ${p.oldPrice ? `<span class="price-old"><span class="visually-hidden">Стара ціна: </span>${K.fmt(p.oldPrice)}</span><span class="save-tag">Економія ${K.fmt(p.oldPrice - p.price)}</span>` : ''}
+            ${p.oldPrice ? `<span class="price-old"><span class="visually-hidden">Стара ціна: </span>${K.fmt(p.oldPrice)}</span><span class="save-tag">Економія ${K.fmt(p.oldPrice - p.price)}</span><span class="sale-until">Ціна діє по ${K.esc(window.KREMNII_SALE_END || '')}</span>` : ''}
           </div>
 
           <fieldset class="pd-block swatches-wrap" style="border:0;padding:0;margin-inline:0">
@@ -73,7 +73,7 @@
           </div>
 
           <ul class="perks">
-            <li>${icon('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')}<b>${freeShip ? 'Безкоштовна доставка за 1–2 дні' : 'Доставка за 1–2 дні, від 70 ₴'}</b></li>
+            <li>${icon('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')}<b>${freeShip ? 'Безкоштовна доставка' : 'Доставка від 70 ₴'}${p.stock === 'order' ? ' після надходження' : ' за 1–2 дні'}</b></li>
             <li>${icon('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>')}<b>Гарантія ${warranty} ${K.plural(warranty, 'місяць', 'місяці', 'місяців')}</b></li>
             <li>${icon('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}<b>14 днів на повернення</b></li>
           </ul>

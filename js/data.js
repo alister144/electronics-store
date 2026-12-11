@@ -1,12 +1,12 @@
 /* Каталог магазину «Кремній». Усі товари, бренди та ціни вигадані. */
 window.KREMNII_CATEGORIES = [
-  { id: 'phones', name: 'Смартфони', art: 'phone', note: 'Від компактних до флагманів' },
-  { id: 'laptops', name: 'Ноутбуки', art: 'laptop', note: 'Для навчання, роботи й ігор' },
-  { id: 'tablets', name: 'Планшети та рідери', art: 'tablet', note: 'Читати, малювати, дивитися' },
-  { id: 'audio', name: 'Аудіо', art: 'headphones', note: 'Навушники та колонки' },
-  { id: 'wearables', name: 'Годинники та браслети', art: 'watch', note: 'Спорт, сон і сповіщення' },
-  { id: 'gaming', name: 'Ігри', art: 'gamepad', note: 'Консолі та контролери' },
-  { id: 'accessories', name: 'Аксесуари', art: 'charger', note: 'Живлення, клавіатури, миші' }
+  { id: 'phones', name: 'Смартфони', art: 'phone' },
+  { id: 'tablets', name: 'Планшети та рідери', art: 'tablet' },
+  { id: 'laptops', name: 'Ноутбуки', art: 'laptop' },
+  { id: 'audio', name: 'Аудіо', art: 'headphones' },
+  { id: 'wearables', name: 'Годинники та браслети', art: 'watch' },
+  { id: 'gaming', name: 'Ігри', art: 'gamepad' },
+  { id: 'accessories', name: 'Аксесуари', art: 'charger' }
 ];
 
 window.KREMNII_PRODUCTS = [
@@ -232,7 +232,7 @@ window.KREMNII_PRODUCTS = [
   },
   {
     id: 'polus-20k', name: 'Polus 20K', brand: 'Polus', cat: 'accessories', art: 'powerbank',
-    price: 1999, stock: 'in', badge: 'pick', rank: 7,
+    price: 1999, stock: 'in', badge: null, rank: 7,
     colors: [{ name: 'Графіт', hex: '#3A3C40' }, { name: 'Пісочний', hex: '#D4C5AA' }],
     short: 'Павербанк на 20 000 мА·год, який заряджає навіть ноутбук.',
     desc: 'Вистачає на 4–5 повних зарядок смартфона або одну зарядку ультрабука. Екран показує точний заряд у відсотках.',
@@ -262,4 +262,7 @@ window.KREMNII_PRODUCTS = [
   }
 ];
 
-window.KREMNII_FEATURED = ['kvant-s7', 'lumo-book-14', 'sonor-h9', 'pulsar-watch-4'];
+// Кінець знижок: показується на головній і на сторінках товарів зі знижкою
+window.KREMNII_SALE_END = '31 грудня';
+
+window.KREMNII_FEATURED = ['lumo-book-14', 'lumo-tab-11', 'pulsar-watch-4', 'orbita-play'];

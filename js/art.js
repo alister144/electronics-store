@@ -38,6 +38,17 @@
       <feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>`;
 
+  // Дата на екрані телефона — сьогоднішня за київським часом
+  let todayText = '';
+  function today() {
+    if (!todayText) {
+      try {
+        todayText = new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()).replace(/[<>&"]/g, '');
+      } catch (e) { todayText = ''; }
+    }
+    return todayText;
+  }
+
   function defs(id, c) {
     return `<defs>
       <linearGradient id="b${id}" x1="0" y1="0" x2="1" y2="1">
@@ -69,7 +80,7 @@
       ${screen(id, 89, 23, 90, 190, 16)}
       <circle cx="134" cy="33" r="3.2" fill="#07080A"/>
       <text x="134" y="78" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="22" font-weight="600" fill="#F4F2EC">12:30</text>
-      <text x="134" y="94" text-anchor="middle" font-family="Onest, sans-serif" font-size="8.5" fill="#C9CCD1">пʼятниця, 11 грудня</text>
+      <text x="134" y="94" text-anchor="middle" font-family="Onest, sans-serif" font-size="8.5" fill="#C9CCD1">${today()}</text>
       <rect x="99" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
       <rect x="137" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
       <rect x="118" y="204" width="32" height="3" rx="1.5" fill="#F4F2EC" fill-opacity="0.6"/>`;
