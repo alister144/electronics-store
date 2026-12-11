@@ -41,7 +41,7 @@
     <div class="container hero-grid">
       <div class="hero-copy">
         <h1 id="hero-title">Техніка, яку ми спершу перевірили самі</h1>
-        <p class="lead">«Кремній» — магазин відібраної електроніки. У каталозі лише 25 моделей: кожну ми тиждень тестуємо, перш ніж додати, і пишемо до неї зрозумілий технічний паспорт.</p>
+        <p class="lead">Лише 25 моделей: смартфони, ноутбуки, аудіо, годинники й аксесуари. До кожної — паспорт простою мовою.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="catalog.html">Перейти до каталогу</a>
           <a class="btn btn-ghost" href="#how">Як ми обираємо</a>
@@ -102,10 +102,7 @@
   <section class="section-tight" aria-labelledby="cats-title">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2 id="cats-title">Категорії</h2>
-          <p>Сім розділів, і в кожному лише моделі, які пройшли нашу перевірку.</p>
-        </div>
+        <h2 id="cats-title">Категорії</h2>
         <a class="link" href="catalog.html">Увесь каталог</a>
       </div>
       <ul class="cat-grid"><li data-reveal style="--i:0"><a class="cat-tile" href="catalog.html?cat=phones" data-cat-tile="phones"><b>Смартфони</b><small>&nbsp;</small></a></li><li data-reveal style="--i:1"><a class="cat-tile" href="catalog.html?cat=laptops" data-cat-tile="laptops"><b>Ноутбуки</b><small>&nbsp;</small></a></li><li data-reveal style="--i:2"><a class="cat-tile" href="catalog.html?cat=tablets" data-cat-tile="tablets"><b>Планшети та рідери</b><small>&nbsp;</small></a></li><li data-reveal style="--i:3"><a class="cat-tile" href="catalog.html?cat=audio" data-cat-tile="audio"><b>Аудіо</b><small>&nbsp;</small></a></li><li data-reveal style="--i:4"><a class="cat-tile" href="catalog.html?cat=wearables" data-cat-tile="wearables"><b>Годинники та браслети</b><small>&nbsp;</small></a></li><li data-reveal style="--i:5"><a class="cat-tile" href="catalog.html?cat=gaming" data-cat-tile="gaming"><b>Ігри</b><small>&nbsp;</small></a></li><li data-reveal style="--i:6"><a class="cat-tile" href="catalog.html?cat=accessories" data-cat-tile="accessories"><b>Аксесуари</b><small>&nbsp;</small></a></li></ul>
@@ -115,13 +112,9 @@
   <section class="section" aria-labelledby="featured-title">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2 id="featured-title">Вибір цього місяця</h2>
-          <p>Моделі, які ми радимо найчастіше: найкраще співвідношення ціни та можливостей у своїх категоріях.</p>
-        </div>
-        <a class="link" href="catalog.html">Дивитися всі 25 моделей</a>
+        <h2 id="featured-title">Вибір цього місяця</h2>
       </div>
-      <ul class="product-grid cols-4" data-products="kvant-s7,lumo-book-14,sonor-h9,pulsar-watch-4"></ul>
+      <ul class="product-grid cols-4" data-products="kvant-s7,lumo-book-14,sonor-h9,pulsar-watch-4" data-omit-badge="pick"></ul>
       <noscript><p>Увімкніть JavaScript, щоб побачити картки товарів, або перейдіть до <a href="catalog.html">каталогу</a>.</p></noscript>
     </div>
   </section>
@@ -131,7 +124,7 @@
       <div class="section-head">
         <div>
           <h2 id="how-title">Як ми відбираємо техніку</h2>
-          <p>Чотири етапи перевірки. Близько половини кандидатів відсіюється.</p>
+          <p>Близько половини кандидатів не потрапляє в каталог.</p>
         </div>
       </div>
       <ol class="steps">
@@ -145,21 +138,11 @@
 
   <section class="section" aria-labelledby="sale-title">
     <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 id="sale-title">Зараз дешевше</h2>
-          <p>Знижки діють до 31 грудня 2026 року або поки товар є в наявності.</p>
-        </div>
-      </div>
-      <ul class="product-grid cols-4" data-products="sale">
-        <li data-reveal style="--i:3">
-          <a class="promo-tile" href="contacts.html">
-            <div>
-              <span class="h2">Не знаєте, що обрати?</span>
-              <p>Розкажіть консультанту, для чого потрібна техніка, і ми підберемо два-три варіанти під ваш бюджет.</p>
-            </div>
-            <span class="btn btn-dark btn-sm">Зв’язатися з нами</span>
-          </a>
+      <ul class="product-grid cols-4 sale-grid" data-products="sale">
+        <li class="deal" data-reveal>
+          <h2 class="h2" id="sale-title">Зараз дешевше</h2>
+          <p class="deal-max"><small>до</small> <span data-max-discount>−15%</span></p>
+          <p class="deal-until">Ціни діють по <time datetime="2026-12-31">31 грудня</time></p>
         </li>
       </ul>
     </div>
@@ -170,7 +153,7 @@
       <div class="dark-panel on-dark" data-reveal>
         <div style="position:relative;z-index:1">
           <h2 class="h2" id="trade-title">Обміняйте стару техніку на знижку</h2>
-          <p style="margin-top:1rem;max-width:48ch">Принесіть смартфон, ноутбук, планшет або годинник у магазин. Майстер оцінить стан за 15 хвилин, а суму ми одразу врахуємо у вартості нової покупки.</p>
+          <p style="margin-top:1rem;max-width:48ch">Оцінимо за 15 хвилин і врахуємо в ціні нової покупки.</p>
           <a class="btn btn-ghost" href="services.html#trade-in" style="margin-top:.75rem">Розрахувати суму обміну</a>
         </div>
         <ul class="trade-list" aria-label="Приклади оцінки">
@@ -185,17 +168,14 @@
   <section class="section" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2 id="services-title">Сервіс після покупки</h2>
-          <p>Допомагаємо й після оплати.</p>
-        </div>
+        <h2 id="services-title">Сервіс після покупки</h2>
         <a class="link" href="services.html">Усі умови сервісу</a>
       </div>
       <ul class="service-grid">
         <li data-reveal style="--i:0"><a class="service" href="services.html#delivery"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3>Доставка</h3><p>По Києву в день замовлення, по Україні за 1–2 дні.</p><span class="more">Терміни й вартість</span></a></li>
         <li data-reveal style="--i:1"><a class="service" href="services.html#warranty"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Гарантія</h3><p>До 24 місяців, власний сервісний центр.</p><span class="more">Умови гарантії</span></a></li>
         <li data-reveal style="--i:2"><a class="service" href="services.html#setup"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><h3>Налаштування</h3><p>Перенесемо дані, наклеїмо скло, встановимо програми.</p><span class="more">Ціни на послуги</span></a></li>
-        <li data-reveal style="--i:3"><a class="service" href="services.html#trade-in"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><h3>Обмін</h3><p>Стара техніка в рахунок нової.</p><span class="more">Калькулятор обміну</span></a></li>
+        <li data-reveal style="--i:3"><a class="service" href="services.html#trade-in"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><h3>Обмін</h3><p>Оцінка за 15 хвилин.</p><span class="more">Калькулятор обміну</span></a></li>
       </ul>
     </div>
   </section>
@@ -204,15 +184,15 @@
     <div class="container faq-layout">
       <div>
         <h2 id="faq-title">Часті запитання</h2>
-        <p class="muted" style="margin-top:1rem;max-width:36ch">Не знайшли відповіді? Зателефонуйте нам або завітайте до магазину.</p>
-        <a class="link" href="contacts.html">Контакти магазину</a>
+        <p class="muted" style="margin-top:1rem">Не знайшли відповіді?</p>
+        <a class="link" href="contacts.html">Зателефонуйте або напишіть</a>
       </div>
       <div class="faq">
-        <details><summary>Чи можна оформити замовлення на цьому сайті?</summary><div class="faq-body"><p>Ні. Кошик на сайті працює лише як демонстрація: замовлення нікуди не відправляються, а оплата не приймається.</p></div></details>
-        <details><summary>Чому в каталозі так мало моделей?</summary><div class="faq-body"><p>Ми свідомо тримаємо близько 25 позицій. Так кожну можна протестувати самим і чесно порадити, а вам не доведеться порівнювати десятки майже однакових пристроїв.</p></div></details>
-        <details><summary>Скільки триває доставка?</summary><div class="faq-body"><p>По Києву — у день замовлення, якщо оформити до 16:00. По Україні — 1–2 дні до відділення пошти або поштомата. Деталі на сторінці <a class="link" href="services.html#delivery">«Сервіс»</a>.</p></div></details>
-        <details><summary>Як повернути товар?</summary><div class="faq-body"><p>Протягом 14 днів після покупки, якщо збережено комплектацію та товарний вигляд. Гроші повертаємо тим самим способом, яким ви платили.</p></div></details>
-        <details><summary>Чи можна подивитися техніку наживо?</summary><div class="faq-body"><p>Так, усі моделі з позначкою «В наявності» є у шоурумі на вулиці Кремнієвій. Їх можна взяти в руки, порівняти та проконсультуватися.</p></div></details>
+        <details><summary>Чи можна оформити замовлення на цьому сайті?</summary><div class="faq-body"><p>Ні, кошик тут демонстраційний: замовлення не відправляються, оплата не приймається.</p></div></details>
+        <details><summary>Чому в каталозі так мало моделей?</summary><div class="faq-body"><p>Так ми встигаємо протестувати кожну модель самі, а вам не доводиться порівнювати десятки майже однакових.</p></div></details>
+        <details><summary>Скільки триває доставка?</summary><div class="faq-body"><p>По Києву — у день замовлення, якщо оформити до 16:00. По Україні — за 1–2 дні. <a class="link" href="services.html#delivery">Способи й вартість</a></p></div></details>
+        <details><summary>Як повернути товар?</summary><div class="faq-body"><p>Протягом 14 днів, якщо збережено комплект і товарний вигляд. Гроші повертаємо тим самим способом, яким ви платили.</p></div></details>
+        <details><summary>Чи можна подивитися техніку наживо?</summary><div class="faq-body"><p>Так, усі моделі «В наявності» є в шоурумі на вулиці Кремнієвій.</p></div></details>
       </div>
     </div>
   </section>
@@ -221,12 +201,12 @@
     <div class="container visit">
       <div class="visit-info">
         <h2 id="visit-title">Приходьте подивитися наживо</h2>
-        <p class="muted" style="margin:0;max-width:44ch">Шоурум і сервісний центр в одному приміщенні. Усі моделі з каталогу можна потримати в руках.</p>
+        <p class="muted" style="margin:0;max-width:44ch">Шоурум і сервісний центр в одному приміщенні.</p>
         <p class="open-status" data-open-status>Графік роботи</p>
         <ul class="info-list">
           <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Київ, вул. Кремнієва, 14</b><span>15 хвилин пішки від метро</span></div></li>
           <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Пн–Пт 10:00–20:00</b><span>Сб 10:00–18:00, Нд 11:00–17:00</span></div></li>
-          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b><a href="tel:+380440001234" style="color:inherit">+380 44 000 12 34</a></b><span>Консультації щодня в робочий час</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b><a href="tel:+380440001234" style="color:inherit">+380 44 000 12 34</a></b></div></li>
         </ul>
         <a class="btn btn-dark" href="contacts.html" style="align-self:flex-start">Усі контакти</a>
       </div>
@@ -264,7 +244,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="index.html" aria-label="Кремній — на головну"><svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 2.5v4M18 2.5v4M24 2.5v4M12 29.5v4M18 29.5v4M24 29.5v4M2.5 12h4M2.5 18h4M2.5 24h4M29.5 12h4M29.5 18h4M29.5 24h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="6.5" y="6.5" width="23" height="23" rx="7" fill="currentColor"/><rect x="12.5" y="12.5" width="11" height="11" rx="3" fill="#FF4F12"/></svg><span class="logo-word">Кремній</span></a>
-        <p class="footer-about">Магазин відібраної електроніки: смартфони, ноутбуки, аудіо, годинники й аксесуари, які ми перевірили самі.</p>
+        <p class="footer-about">Магазин перевіреної електроніки в Києві.</p>
       </div>
       <div class="footer-col">
         <h2>Сторінки</h2>

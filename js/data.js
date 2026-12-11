@@ -1,12 +1,12 @@
 /* Каталог магазину «Кремній». Усі товари, бренди та ціни вигадані. */
 window.KREMNII_CATEGORIES = [
-  { id: 'phones', name: 'Смартфони', art: 'phone', tint: '#E3E7EB', note: 'Від компактних до флагманів' },
-  { id: 'laptops', name: 'Ноутбуки', art: 'laptop', tint: '#EAE5DB', note: 'Для навчання, роботи й ігор' },
-  { id: 'tablets', name: 'Планшети та рідери', art: 'tablet', tint: '#E0E7E1', note: 'Читати, малювати, дивитися' },
-  { id: 'audio', name: 'Аудіо', art: 'headphones', tint: '#EEE3DA', note: 'Навушники та колонки' },
-  { id: 'wearables', name: 'Годинники та браслети', art: 'watch', tint: '#E3E3ED', note: 'Спорт, сон і сповіщення' },
-  { id: 'gaming', name: 'Ігри', art: 'gamepad', tint: '#EAE1E7', note: 'Консолі та контролери' },
-  { id: 'accessories', name: 'Аксесуари', art: 'charger', tint: '#E7E7DC', note: 'Живлення, клавіатури, миші' }
+  { id: 'phones', name: 'Смартфони', art: 'phone', note: 'Від компактних до флагманів' },
+  { id: 'laptops', name: 'Ноутбуки', art: 'laptop', note: 'Для навчання, роботи й ігор' },
+  { id: 'tablets', name: 'Планшети та рідери', art: 'tablet', note: 'Читати, малювати, дивитися' },
+  { id: 'audio', name: 'Аудіо', art: 'headphones', note: 'Навушники та колонки' },
+  { id: 'wearables', name: 'Годинники та браслети', art: 'watch', note: 'Спорт, сон і сповіщення' },
+  { id: 'gaming', name: 'Ігри', art: 'gamepad', note: 'Консолі та контролери' },
+  { id: 'accessories', name: 'Аксесуари', art: 'charger', note: 'Живлення, клавіатури, миші' }
 ];
 
 window.KREMNII_PRODUCTS = [

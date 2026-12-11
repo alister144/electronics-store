@@ -41,7 +41,7 @@
       </ol></nav>
 
       <div class="product-layout">
-        <div class="gallery" style="--tint:${cat.tint};view-transition-name:product-art" data-vt-art>
+        <div class="gallery" style="view-transition-name:product-art" data-vt-art>
           ${K.badges(p)}
           <div id="pd-art">${window.deviceArt(p.art, p.colors[0].hex, `${p.name}, колір ${p.colors[0].name.toLowerCase()}`)}</div>
         </div>

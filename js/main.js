@@ -29,21 +29,24 @@
     return many;
   };
 
-  function badges(p) {
+  const discount = p => p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+
+  // Знижка — конкретна й обмежена в часі, тому вона головна позначка; «Наш вибір» і «Новинка» тихіші
+  function badges(p, omit) {
     let html = '';
-    if (p.badge === 'pick') html += '<span class="badge badge-pick">Наш вибір</span>';
-    if (p.badge === 'new') html += '<span class="badge badge-new">Новинка</span>';
-    if (p.oldPrice) html += `<span class="badge badge-sale">−${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>`;
+    if (p.oldPrice) html += `<span class="badge badge-sale">−${discount(p)}%</span>`;
+    if (p.badge === 'pick' && omit !== 'pick') html += '<span class="badge badge-pick">Наш вибір</span>';
+    if (p.badge === 'new' && omit !== 'new') html += '<span class="badge badge-new">Новинка</span>';
     return html;
   }
 
-  function productCard(p, i) {
+  function productCard(p, i, omit) {
     const cat = catById(p.cat);
     const url = `product.html?id=${encodeURIComponent(p.id)}`;
     return `<li data-reveal style="--i:${i % 4}">
       <article class="card" data-id="${p.id}">
-        <a class="card-media" href="${url}" style="--tint:${cat ? cat.tint : '#E3E7EB'}" tabindex="-1" aria-hidden="true">
-          ${badges(p)}${window.deviceArt(p.art, p.colors[0].hex)}
+        <a class="card-media" href="${url}" tabindex="-1" aria-hidden="true">
+          ${badges(p, omit)}${window.deviceArt(p.art, p.colors[0].hex)}
         </a>
         <div class="card-body">
           <div class="card-meta"><span>${esc(cat ? cat.name : '')}</span><span class="stock stock-${p.stock}">${stockShort[p.stock]}</span></div>
@@ -126,7 +129,7 @@
     if (!body) return;
 
     if (!cart.length) {
-      body.innerHTML = `<div class="drawer-empty">${icons.bag}<h3>Кошик порожній</h3><p>Додайте товари з каталогу, щоб побачити, як працює кошик.</p><a class="btn btn-primary" href="catalog.html">Перейти до каталогу</a></div>`;
+      body.innerHTML = `<div class="drawer-empty">${icons.bag}<h3>Кошик порожній</h3><p>Додайте товари з каталогу.</p><a class="btn btn-primary" href="catalog.html">Перейти до каталогу</a></div>`;
       foot.hidden = true;
       return;
     }
@@ -136,7 +139,7 @@
       const cat = catById(p.cat);
       const url = `product.html?id=${encodeURIComponent(p.id)}`;
       return `<li class="cart-item">
-        <a class="cart-thumb" href="${url}" style="--tint:${cat.tint}" tabindex="-1" aria-hidden="true">${window.deviceArt(p.art, p.colors[it.c].hex)}</a>
+        <a class="cart-thumb" href="${url}" tabindex="-1" aria-hidden="true">${window.deviceArt(p.art, p.colors[it.c].hex)}</a>
         <div>
           <h3><a href="${url}">${esc(p.name)}</a></h3>
           <div class="variant">Колір: ${esc(p.colors[it.c].name.toLowerCase())}, ${fmt(p.price)} за шт.</div>
@@ -334,8 +337,15 @@
       const ids = list.dataset.products === 'sale'
         ? PRODUCTS.filter(p => p.oldPrice && !(window.KREMNII_FEATURED || []).includes(p.id)).map(p => p.id)
         : list.dataset.products.split(',');
-      const html = ids.map(byId).filter(Boolean).map(productCard).join('');
-      list.insertAdjacentHTML('afterbegin', html);
+      const omit = list.dataset.omitBadge;
+      const html = ids.map(byId).filter(Boolean).map((p, i) => productCard(p, i, omit)).join('');
+      list.insertAdjacentHTML('beforeend', html);
+    });
+
+    // Найбільша знижка зараз — з даних, а не вписана вручну
+    const maxOff = Math.max(0, ...PRODUCTS.map(discount));
+    document.querySelectorAll('[data-max-discount]').forEach(el => {
+      if (maxOff) el.textContent = `−${maxOff}%`;
     });
 
     // Плитки категорій з ілюстраціями та кількістю
@@ -343,7 +353,6 @@
       const cat = catById(tile.dataset.catTile);
       if (!cat) return;
       const n = PRODUCTS.filter(p => p.cat === cat.id).length;
-      tile.style.setProperty('--tint', cat.tint);
       tile.insertAdjacentHTML('afterbegin', window.deviceArt(cat.art, '#3A3C40'));
       const small = tile.querySelector('small');
       if (small) small.textContent = `${n} ${plural(n, 'модель', 'моделі', 'моделей')}`;
