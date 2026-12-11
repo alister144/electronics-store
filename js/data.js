@@ -121,7 +121,7 @@ window.KREMNII_PRODUCTS = [
     keys: ['7″ E Ink', 'IPX8', '6 тижнів']
   },
   {
-    id: 'sonor-h9', name: 'Sonor H9', brand: 'Sonor', cat: 'audio', art: 'headphones',
+    id: 'sonor-h9', name: 'Akusta H9', brand: 'Akusta', cat: 'audio', art: 'headphones',
     price: 9999, oldPrice: 11499, stock: 'in', badge: 'pick', rank: 2,
     colors: [{ name: 'Вугільний', hex: '#34363A' }, { name: 'Крейдяний', hex: '#E2DED5' }],
     short: 'Повнорозмірні навушники з активним шумозаглушенням.',
@@ -131,7 +131,7 @@ window.KREMNII_PRODUCTS = [
     keys: ['ANC', '50 год', 'Мультипоінт']
   },
   {
-    id: 'sonor-buds-2', name: 'Sonor Buds 2', brand: 'Sonor', cat: 'audio', art: 'earbuds',
+    id: 'sonor-buds-2', name: 'Akusta Buds 2', brand: 'Akusta', cat: 'audio', art: 'earbuds',
     price: 3999, stock: 'in', rank: 7,
     colors: [{ name: 'Білий', hex: '#EDEBE6' }, { name: 'Чорний', hex: '#2A2C30' }],
     short: 'Бездротові навушники-вкладиші для щоденних поїздок і спорту.',
@@ -151,7 +151,7 @@ window.KREMNII_PRODUCTS = [
     keys: ['Адаптивний ANC', '40 год', 'IP55']
   },
   {
-    id: 'sonor-cube', name: 'Sonor Cube', brand: 'Sonor', cat: 'audio', art: 'speaker',
+    id: 'sonor-cube', name: 'Akusta Cube', brand: 'Akusta', cat: 'audio', art: 'speaker',
     price: 4799, stock: 'in', rank: 13,
     colors: [{ name: 'Теракотовий', hex: '#B86B4B' }, { name: 'Графіт', hex: '#3A3C40' }, { name: 'Мохово-зелений', hex: '#5E6F55' }],
     short: 'Портативна колонка, якій не страшні дощ і пісок.',
@@ -161,7 +161,7 @@ window.KREMNII_PRODUCTS = [
     keys: ['30 Вт', '20 год', 'IP67']
   },
   {
-    id: 'pulsar-watch-4', name: 'Pulsar Watch 4', brand: 'Pulsar', cat: 'wearables', art: 'watch',
+    id: 'pulsar-watch-4', name: 'Ritma Watch 4', brand: 'Ritma', cat: 'wearables', art: 'watch',
     price: 8999, stock: 'in', badge: 'pick', rank: 3,
     colors: [{ name: 'Чорний', hex: '#2B2D31' }, { name: 'Пісочний', hex: '#CDB99A' }, { name: 'Синій', hex: '#3E5677' }],
     short: 'Смарт-годинник з GPS, пульсометром і двома тижнями автономності.',
@@ -171,7 +171,7 @@ window.KREMNII_PRODUCTS = [
     keys: ['AMOLED', 'GPS', '14 днів']
   },
   {
-    id: 'pulsar-band-7', name: 'Pulsar Band 7', brand: 'Pulsar', cat: 'wearables', art: 'band',
+    id: 'pulsar-band-7', name: 'Ritma Band 7', brand: 'Ritma', cat: 'wearables', art: 'band',
     price: 1899, stock: 'in', rank: 9,
     colors: [{ name: 'Чорний', hex: '#2B2D31' }, { name: 'Мандариновий', hex: '#E9824F' }],
     short: 'Легкий фітнес-браслет для кроків, сну й тренувань.',

@@ -21,7 +21,7 @@
     const idx = K.PRODUCTS.indexOf(p) + 1;
     const warranty = ['phones', 'laptops', 'tablets', 'gaming'].includes(p.cat) ? 24 : 12;
     const freeShip = p.price >= 2000;
-    document.title = `${p.name} — купити в магазині «Кремній»`;
+    document.title = `${p.name} — Кремній`;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', `${p.name}: ${p.short} Ціна ${K.fmt(p.price).replace(/ /g, ' ')}.`);
 

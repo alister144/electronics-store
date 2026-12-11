@@ -52,7 +52,7 @@
       ${screen(id, 89, 23, 90, 190, 16)}
       <circle cx="134" cy="33" r="3.2" fill="#07080A"/>
       <text x="134" y="78" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="22" font-weight="600" fill="#F4F2EC">12:30</text>
-      <text x="134" y="94" text-anchor="middle" font-family="Onest, sans-serif" font-size="8.5" fill="#C9CCD1">середа, 11 грудня</text>
+      <text x="134" y="94" text-anchor="middle" font-family="Onest, sans-serif" font-size="8.5" fill="#C9CCD1">пʼятниця, 11 грудня</text>
       <rect x="99" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
       <rect x="137" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
       <rect x="118" y="204" width="32" height="3" rx="1.5" fill="#F4F2EC" fill-opacity="0.6"/>`;
