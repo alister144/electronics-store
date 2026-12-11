@@ -819,3 +819,20 @@ main { flex: 1 0 auto; }
 }
 /* під час переходу «летить» лише ілюстрація з тлом, без бейджів */
 .card-media[data-vt-art] .badge { visibility: hidden; }
+
+/* Головна: кроки й сервіси компактніші, на телефоні — рядками */
+.step { padding: 1.4rem 1.4rem 1.5rem; }
+.step-num { margin-bottom: .9rem; }
+.service { padding: 1.4rem; }
+.service p { margin-bottom: .9rem; }
+@media (max-width: 640px) {
+  .steps, .service-grid { gap: .6rem; }
+  .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: .9rem; align-items: start; padding: 1rem 1.1rem; }
+  .step-num { grid-row: span 2; width: 40px; height: 40px; font-size: 1.05rem; margin: 0; }
+  .step h3 { margin-bottom: .15rem; font-size: 1.0625rem; }
+  .service { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: .9rem; align-items: start; padding: 1rem 1.1rem; }
+  .service-icon { grid-row: span 2; width: 44px; height: 44px; border-radius: 14px; margin: 0; }
+  .service h3 { margin-bottom: .15rem; font-size: 1.0625rem; }
+  .service p { margin: 0; font-size: .9375rem; }
+  .service .more { display: none; }
+}
