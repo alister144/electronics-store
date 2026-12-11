@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кремній — магазин перевіреної електроніки та гаджетів</title>
+  <meta name="description" content="Кремній — інтернет-магазин відібраної електроніки: смартфони, ноутбуки, аудіо, годинники та аксесуари з технічним паспортом кожної моделі. Навчальний проєкт.">
+  <meta name="theme-color" content="#F1EFE9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<aside class="topbar" aria-label="Доставка та консультації">
+  <div class="container">
+    <span><strong>Безкоштовна доставка</strong> по Україні від 2&nbsp;000&nbsp;₴</span>
+    <span class="tb-phone">Консультація: <a href="tel:+380440001234">+380 44 000 12 34</a></span>
+  </div>
+</aside>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Кремній — на головну"><svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 2.5v4M18 2.5v4M24 2.5v4M12 29.5v4M18 29.5v4M24 29.5v4M2.5 12h4M2.5 18h4M2.5 24h4M29.5 12h4M29.5 18h4M29.5 24h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="6.5" y="6.5" width="23" height="23" rx="7" fill="currentColor"/><rect x="12.5" y="12.5" width="11" height="11" rx="3" fill="#FF4F12"/></svg><span class="logo-word">Кремній</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+      <ul class="nav-list"><li><a href="index.html" aria-current="page">Головна</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="services.html">Сервіс</a></li><li><a href="contacts.html">Контакти</a></li></ul>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-drawer" aria-label="Кошик"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="cart-label">Кошик</span><span class="cart-count" aria-hidden="true">0</span></button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Відкрити меню"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Техніка, яку ми спершу перевірили самі</h1>
+        <p class="lead">«Кремній» — магазин відібраної електроніки. У каталозі лише 25 моделей: кожну ми тиждень тестуємо, перш ніж додати, і пишемо до неї зрозумілий технічний паспорт.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="catalog.html">Перейти до каталогу</a>
+          <a class="btn btn-ghost" href="#how">Як ми обираємо</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>14 днів</strong>на повернення без пояснень</li>
+          <li><strong>до 24 міс.</strong>офіційної гарантії</li>
+          <li><strong>1–2 дні</strong>доставка по Україні</li>
+        </ul>
+      </div>
+      <figure class="passport" style="margin:0" aria-labelledby="passport-caption">
+        <div class="passport-stage">
+          <svg class="device-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ілюстрація смартфона Kvant S7: вигляд спереду і ззаду" focusable="false"><defs>
+      <linearGradient id="bhero" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#54565a"/><stop offset="1" stop-color="#282a2e"/>
+      </linearGradient>
+      <linearGradient id="shero" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stop-color="#2D3542"/><stop offset="1" stop-color="#14171C"/>
+      </linearGradient>
+      <radialGradient id="ghero" cx="0.3" cy="0.25" r="0.8">
+        <stop offset="0" stop-color="#FF7A45" stop-opacity="0.75"/><stop offset="0.55" stop-color="#7A5BD6" stop-opacity="0.25"/><stop offset="1" stop-color="#14171C" stop-opacity="0"/>
+      </radialGradient>
+    </defs><ellipse cx="165" cy="222" rx="90" ry="7" fill="#16181B" opacity="0.12"/>
+      <rect x="150" y="26" width="98" height="192" rx="20" fill="url(#bhero)"/>
+      <rect x="150.5" y="26.5" width="97" height="191" rx="19.5" fill="none" stroke="#232529" stroke-opacity="0.5"/>
+      <rect x="192" y="38" width="46" height="64" rx="14" fill="#282b30"/>
+      <circle cx="208" cy="56" r="10" fill="#1e2023"/><circle cx="208" cy="56" r="5" fill="#1B1E24"/>
+      <circle cx="208" cy="84" r="10" fill="#1e2023"/><circle cx="208" cy="84" r="5" fill="#1B1E24"/>
+      <circle cx="228" cy="70" r="3.5" fill="#8c8e90"/>
+      <rect x="84" y="18" width="100" height="200" rx="20" fill="#17191D"/>
+      <rect x="89" y="23" width="90" height="190" rx="16" fill="url(#shero)"/><rect x="89" y="23" width="90" height="190" rx="16" fill="url(#ghero)"/>
+      <circle cx="134" cy="33" r="3.2" fill="#07080A"/>
+      <text x="134" y="78" text-anchor="middle" font-family="Unbounded, sans-serif" font-size="22" font-weight="600" fill="#F4F2EC">12:30</text>
+      <text x="134" y="94" text-anchor="middle" font-family="Onest, sans-serif" font-size="8.5" fill="#C9CCD1">середа, 11 грудня</text>
+      <rect x="99" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
+      <rect x="137" y="160" width="32" height="32" rx="9" fill="#F4F2EC" fill-opacity="0.16"/>
+      <rect x="118" y="204" width="32" height="3" rx="1.5" fill="#F4F2EC" fill-opacity="0.6"/></svg>
+          <svg class="passport-lines" viewBox="0 0 500 400" aria-hidden="true">
+            <path style="--i:0" d="M110 64 V118 L190 190"/><circle style="--i:0" cx="190" cy="190" r="5"/>
+            <path style="--i:1" d="M400 54 V92 L306 122"/><circle style="--i:1" cx="306" cy="122" r="5"/>
+            <path style="--i:2" d="M400 312 V282 L334 248"/><circle style="--i:2" cx="334" cy="248" r="5"/>
+            <path style="--i:3" d="M100 296 V268 L172 252"/><circle style="--i:3" cx="172" cy="252" r="5"/>
+          </svg>
+          <dl class="callout callout-1" style="--i:0"><dt>Екран</dt><dd>6,3″ AMOLED, 120 Гц</dd></dl>
+          <dl class="callout callout-2" style="--i:1"><dt>Камера</dt><dd>50 + 12 Мп</dd></dl>
+          <dl class="callout callout-3" style="--i:2"><dt>Батарея</dt><dd>4600 мА·год, 45 Вт</dd></dl>
+          <dl class="callout callout-4" style="--i:3"><dt>Корпус</dt><dd>IP68, 178 г</dd></dl>
+        </div>
+        <figcaption class="passport-foot" id="passport-caption">
+          <span class="pf-name">Kvant S7<span>Технічний паспорт моделі</span></span>
+          <span class="pf-price">18&nbsp;999&nbsp;₴</span>
+          <a class="btn btn-dark btn-sm" href="product.html?id=kvant-s7">Детальніше про модель</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="cats-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="cats-title">Категорії</h2>
+          <p>Сім розділів, і в кожному лише моделі, які пройшли нашу перевірку.</p>
+        </div>
+        <a class="link" href="catalog.html">Увесь каталог</a>
+      </div>
+      <ul class="cat-grid"><li data-reveal style="--i:0"><a class="cat-tile" href="catalog.html?cat=phones" data-cat-tile="phones"><b>Смартфони</b><small>&nbsp;</small></a></li><li data-reveal style="--i:1"><a class="cat-tile" href="catalog.html?cat=laptops" data-cat-tile="laptops"><b>Ноутбуки</b><small>&nbsp;</small></a></li><li data-reveal style="--i:2"><a class="cat-tile" href="catalog.html?cat=tablets" data-cat-tile="tablets"><b>Планшети та рідери</b><small>&nbsp;</small></a></li><li data-reveal style="--i:3"><a class="cat-tile" href="catalog.html?cat=audio" data-cat-tile="audio"><b>Аудіо</b><small>&nbsp;</small></a></li><li data-reveal style="--i:4"><a class="cat-tile" href="catalog.html?cat=wearables" data-cat-tile="wearables"><b>Годинники та браслети</b><small>&nbsp;</small></a></li><li data-reveal style="--i:5"><a class="cat-tile" href="catalog.html?cat=gaming" data-cat-tile="gaming"><b>Ігри</b><small>&nbsp;</small></a></li><li data-reveal style="--i:6"><a class="cat-tile" href="catalog.html?cat=accessories" data-cat-tile="accessories"><b>Аксесуари</b><small>&nbsp;</small></a></li></ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="featured-title">Вибір цього місяця</h2>
+          <p>Моделі, які ми радимо найчастіше: найкраще співвідношення ціни та можливостей у своїх категоріях.</p>
+        </div>
+        <a class="link" href="catalog.html">Дивитися всі 25 моделей</a>
+      </div>
+      <ul class="product-grid cols-4" data-products="kvant-s7,lumo-book-14,sonor-h9,pulsar-watch-4"></ul>
+      <noscript><p>Увімкніть JavaScript, щоб побачити картки товарів, або перейдіть до <a href="catalog.html">каталогу</a>.</p></noscript>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="how-title">Як ми відбираємо техніку</h2>
+          <p>Кожна модель проходить чотири етапи, перш ніж потрапити в каталог. Приблизно половина кандидатів відсіюється.</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step" data-reveal style="--i:0"><span class="step-num" aria-hidden="true">1</span><h3>Обираємо кандидатів</h3><p>Щомісяця переглядаємо новинки та огляди фахівців і відбираємо до десяти моделей для перевірки.</p></li>
+        <li class="step" data-reveal style="--i:1"><span class="step-num" aria-hidden="true">2</span><h3>Тестуємо тиждень</h3><p>Користуємося пристроєм як основним: заміряємо автономність, яскравість екрана, нагрів і якість зв’язку.</p></li>
+        <li class="step" data-reveal style="--i:2"><span class="step-num" aria-hidden="true">3</span><h3>Порівнюємо з аналогами</h3><p>Ставимо модель поруч з конкурентами тієї ж ціни. Якщо вона не краща хоча б в одному важливому, не беремо.</p></li>
+        <li class="step" data-reveal style="--i:3"><span class="step-num" aria-hidden="true">4</span><h3>Пишемо паспорт</h3><p>Описуємо характеристики простою мовою і чесно вказуємо, кому модель не підійде.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sale-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="sale-title">Зараз дешевше</h2>
+          <p>Знижки діють до 31 грудня 2026 року або поки товар є в наявності.</p>
+        </div>
+      </div>
+      <ul class="product-grid cols-4" data-products="sale">
+        <li data-reveal style="--i:3">
+          <a class="promo-tile" href="contacts.html">
+            <div>
+              <span class="h2">Не знаєте, що обрати?</span>
+              <p>Розкажіть консультанту, для чого потрібна техніка, і ми підберемо два-три варіанти під ваш бюджет.</p>
+            </div>
+            <span class="btn btn-dark btn-sm">Зв’язатися з нами</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="trade-title">
+    <div class="container">
+      <div class="dark-panel on-dark" data-reveal>
+        <div style="position:relative;z-index:1">
+          <h2 class="h2" id="trade-title">Обміняйте стару техніку на знижку</h2>
+          <p style="margin-top:1rem;max-width:48ch">Принесіть смартфон, ноутбук, планшет або годинник у магазин. Майстер оцінить стан за 15 хвилин, а суму ми одразу врахуємо у вартості нової покупки.</p>
+          <a class="btn btn-ghost" href="services.html#trade-in" style="margin-top:.75rem">Розрахувати суму обміну</a>
+        </div>
+        <ul class="trade-list" aria-label="Приклади оцінки">
+          <li><span><b>Смартфон, 1–2 роки</b>сліди використання</span><span class="sum">3&nbsp;800–4&nbsp;600&nbsp;₴</span></li>
+          <li><span><b>Ноутбук, 2–4 роки</b>як новий</span><span class="sum">4&nbsp;400–5&nbsp;400&nbsp;₴</span></li>
+          <li><span><b>Смарт-годинник, до року</b>як новий</span><span class="sum">2&nbsp;000–2&nbsp;500&nbsp;₴</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 id="services-title">Сервіс після покупки</h2>
+          <p>Допомагаємо не лише обрати, а й почати користуватися технікою.</p>
+        </div>
+        <a class="link" href="services.html">Усі умови сервісу</a>
+      </div>
+      <ul class="service-grid">
+        <li data-reveal style="--i:0"><a class="service" href="services.html#delivery"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span><h3>Доставка</h3><p>Кур’єром по Києву в день замовлення, по Україні за 1–2 дні. Від 2&nbsp;000&nbsp;₴ безкоштовно.</p><span class="more">Терміни й вартість</span></a></li>
+        <li data-reveal style="--i:1"><a class="service" href="services.html#warranty"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Гарантія</h3><p>До 24 місяців офіційної гарантії та власний сервісний центр у магазині.</p><span class="more">Умови гарантії</span></a></li>
+        <li data-reveal style="--i:2"><a class="service" href="services.html#setup"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><h3>Налаштування</h3><p>Перенесемо дані зі старого телефона, наклеїмо скло, встановимо програми на ноутбук.</p><span class="more">Ціни на послуги</span></a></li>
+        <li data-reveal style="--i:3"><a class="service" href="services.html#trade-in"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></span><h3>Обмін</h3><p>Приймаємо стару техніку в рахунок нової. Оцінка безкоштовна і займає 15 хвилин.</p><span class="more">Калькулятор обміну</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <div>
+        <h2 id="faq-title">Часті запитання</h2>
+        <p class="muted" style="margin-top:1rem;max-width:36ch">Не знайшли відповіді? Зателефонуйте нам або завітайте до магазину.</p>
+        <a class="link" href="contacts.html">Контакти магазину</a>
+      </div>
+      <div class="faq">
+        <details><summary>Чи можна оформити замовлення на цьому сайті?</summary><div class="faq-body"><p>Ні. Це навчальний проєкт: кошик працює як демонстрація, але замовлення нікуди не відправляються, а оплата не приймається.</p></div></details>
+        <details><summary>Чому в каталозі так мало моделей?</summary><div class="faq-body"><p>Ми свідомо тримаємо близько 25 позицій. Так кожну можна протестувати самим і чесно порадити, а вам не доведеться порівнювати десятки майже однакових пристроїв.</p></div></details>
+        <details><summary>Скільки триває доставка?</summary><div class="faq-body"><p>По Києву — у день замовлення, якщо оформити до 16:00. По Україні — 1–2 дні до відділення пошти або поштомата. Деталі на сторінці <a class="link" href="services.html#delivery">«Сервіс»</a>.</p></div></details>
+        <details><summary>Як повернути товар?</summary><div class="faq-body"><p>Протягом 14 днів після покупки, якщо збережено комплектацію та товарний вигляд. Гроші повертаємо тим самим способом, яким ви платили.</p></div></details>
+        <details><summary>Чи можна подивитися техніку наживо?</summary><div class="faq-body"><p>Так, усі моделі з позначкою «В наявності» є у шоурумі на вулиці Електриків. Їх можна взяти в руки, порівняти та проконсультуватися.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="visit-title">
+    <div class="container visit">
+      <div class="visit-info">
+        <h2 id="visit-title">Приходьте подивитися наживо</h2>
+        <p class="muted" style="margin:0;max-width:44ch">Шоурум і сервісний центр в одному приміщенні. Усі моделі з каталогу можна потримати в руках.</p>
+        <p class="open-status" data-open-status>Графік роботи</p>
+        <ul class="info-list">
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><b>Київ, вул. Електриків, 14</b><span>15 хвилин пішки від метро</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Пн–Пт 10:00–20:00</b><span>Сб 10:00–18:00, Нд 11:00–17:00</span></div></li>
+          <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><b><a href="tel:+380440001234" style="color:inherit">+380 44 000 12 34</a></b><span>Консультації щодня в робочий час</span></div></li>
+        </ul>
+        <a class="btn btn-dark" href="contacts.html" style="align-self:flex-start">Усі контакти</a>
+      </div>
+      <div class="map" data-reveal><svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Схема розташування магазину на вулиці Електриків" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="420" fill="#E4E1D7"/>
+  <path d="M430 0 C400 90 470 160 440 250 C415 330 470 380 455 420 H600 V0 Z" fill="#BCD0D8"/>
+  <path d="M0 330 C120 300 220 360 330 330 C390 315 420 300 445 290" fill="none" stroke="#BCD0D8" stroke-width="34"/>
+  <rect x="40" y="40" width="130" height="90" rx="16" fill="#CBD8BE"/>
+  <g fill="#D7D2C5">
+    <rect x="200" y="36" width="90" height="70" rx="10"/><rect x="310" y="36" width="80" height="70" rx="10"/>
+    <rect x="40" y="160" width="60" height="110" rx="10"/><rect x="120" y="160" width="70" height="50" rx="10"/>
+    <rect x="120" y="226" width="70" height="44" rx="10"/><rect x="310" y="140" width="80" height="60" rx="10"/>
+    <rect x="310" y="222" width="80" height="48" rx="10"/>
+  </g>
+  <rect x="200" y="140" width="90" height="130" rx="12" fill="#F4C9B5"/>
+  <g stroke="#FBFAF7" stroke-linecap="round" fill="none">
+    <path d="M0 140 H420" stroke-width="16"/><path d="M190 0 V300" stroke-width="16"/><path d="M300 0 V300" stroke-width="12"/>
+    <path d="M0 290 H430" stroke-width="12"/><path d="M110 140 V300" stroke-width="8"/>
+  </g>
+  <text x="18" y="134" font-family="Onest, sans-serif" font-size="13" font-weight="600" fill="#4A4D53">вул. Електриків</text>
+  <text x="54" y="92" font-family="Onest, sans-serif" font-size="12" fill="#3F5A35">Сквер</text>
+  <text x="470" y="60" font-family="Onest, sans-serif" font-size="13" font-style="italic" fill="#3D5965">Дніпро</text>
+  <g transform="translate(60 360)"><circle r="14" fill="#16181B"/><path d="M-6 5V-5l6 7 6-7V5" fill="none" stroke="#FBFAF7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="82" y="365" font-family="Onest, sans-serif" font-size="12" fill="#16181B">Метро, 15 хв пішки</text>
+  <path d="M74 352 C120 320 170 300 190 290 V205" fill="none" stroke="#16181B" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle class="map-pulse" cx="245" cy="196" r="26" fill="#FF4F12" opacity=".35"/>
+  <g class="map-pin" transform="translate(245 196)"><path d="M0 0 C-14 -16 -20 -26 -20 -36 a20 20 0 0 1 40 0 C20 -26 14 -16 0 0 Z" fill="#FF4F12" stroke="#16181B" stroke-width="2"/><circle cy="-36" r="7" fill="#16181B"/></g>
+  <text x="270" y="166" font-family="Unbounded, sans-serif" font-size="13" font-weight="600" fill="#16181B">Кремній</text>
+</svg></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Кремній — на головну"><svg class="logo-mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M12 2.5v4M18 2.5v4M24 2.5v4M12 29.5v4M18 29.5v4M24 29.5v4M2.5 12h4M2.5 18h4M2.5 24h4M29.5 12h4M29.5 18h4M29.5 24h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="6.5" y="6.5" width="23" height="23" rx="7" fill="currentColor"/><rect x="12.5" y="12.5" width="11" height="11" rx="3" fill="#FF4F12"/></svg><span class="logo-word">Кремній</span></a>
+        <p class="footer-about">Магазин відібраної електроніки: смартфони, ноутбуки, аудіо, годинники й аксесуари, які ми перевірили самі.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Сторінки</h2>
+        <ul><li><a href="index.html">Головна</a></li><li><a href="catalog.html">Каталог</a></li><li><a href="services.html">Сервіс</a></li><li><a href="contacts.html">Контакти</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h2>Категорії</h2>
+        <ul><li><a href="catalog.html?cat=phones">Смартфони</a></li><li><a href="catalog.html?cat=laptops">Ноутбуки</a></li><li><a href="catalog.html?cat=tablets">Планшети та рідери</a></li><li><a href="catalog.html?cat=audio">Аудіо</a></li><li><a href="catalog.html?cat=wearables">Годинники та браслети</a></li><li><a href="catalog.html?cat=gaming">Ігри</a></li><li><a href="catalog.html?cat=accessories">Аксесуари</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h2>Контакти</h2>
+        <ul>
+          <li>Київ, вул. Електриків, 14</li>
+          <li><a href="tel:+380440001234">+380 44 000 12 34</a></li>
+          <li><a href="mailto:hello@kremnii.example">hello@kremnii.example</a></li>
+          <li>Пн–Пт 10:00–20:00<br>Сб 10:00–18:00, Нд 11:00–17:00</li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Навчальний проєкт з дисципліни «Інтернет-технології в бізнесі». Магазин «Кремній», товари, ціни й контакти вигадані. Замовлення не приймаються, оплата не здійснюється.</span></p>
+    <div class="footer-bottom">
+      <p class="copyright" style="margin:0">© Кузьміч Олексій, 2026, o.kuzmich_frhtb_16_23_b_d@knute.edu.ua</p>
+      <p style="margin:0">Ілюстрації та дизайн власні. Шрифти Unbounded, Onest, JetBrains Mono — за ліцензією SIL OFL.</p>
+    </div>
+  </div>
+</footer>
+<script src="js/data.js" defer></script>
+<script src="js/art.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
