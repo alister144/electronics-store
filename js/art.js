@@ -252,8 +252,10 @@
   window.deviceArt = function (type, color, label) {
     const id = 'a' + (++uid);
     const fn = draw[type] || draw.phone;
-    const body = fn.call(draw, id, color || '#3A3C40');
-    const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
-    return `<svg class="device-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" ${a11y} focusable="false">${defs(id, color || '#3A3C40')}${body}</svg>`;
+    color = /^#[0-9A-Fa-f]{6}$/.test(color || '') ? color : '#3A3C40';
+    const body = fn.call(draw, id, color);
+    const safe = String(label || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const a11y = label ? `role="img" aria-label="${safe}"` : 'aria-hidden="true"';
+    return `<svg class="device-art" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" ${a11y} focusable="false">${defs(id, color)}${body}</svg>`;
   };
 })();
