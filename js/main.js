@@ -41,7 +41,7 @@
     const cat = catById(p.cat);
     const url = `product.html?id=${encodeURIComponent(p.id)}`;
     return `<li data-reveal style="--i:${i % 4}">
-      <article class="card">
+      <article class="card" data-id="${p.id}">
         <a class="card-media" href="${url}" style="--tint:${cat ? cat.tint : '#E3E7EB'}" tabindex="-1" aria-hidden="true">
           ${badges(p)}${window.deviceArt(p.art, p.colors[0].hex)}
         </a>
@@ -159,7 +159,7 @@
       <p class="free-ship">${left > 0 ? `До безкоштовної доставки залишилось <b>${fmt(left)}</b>` : '<b>Доставка безкоштовна</b> для цього кошика'}</p>
       <div class="ship-bar" aria-hidden="true"><i style="width:${Math.min(100, total / FREE_SHIP * 100)}%"></i></div>
       <div class="total-row"><span>Разом, ${count} ${plural(count, 'товар', 'товари', 'товарів')}</span><span class="price">${fmt(total)}</span></div>
-      <div class="note">${icons.info}<span>Це навчальний проєкт: оформлення замовлень вимкнено, оплата та особисті дані не запитуються.</span></div>
+      <div class="note">${icons.info}<span>Оформлення замовлень вимкнено: оплата та особисті дані не запитуються.</span></div>
       <div class="drawer-actions">
         <button class="btn btn-ghost btn-sm" type="button" data-clear-cart>Очистити кошик</button>
         <button class="btn btn-dark btn-sm" type="button" data-close-cart>Продовжити покупки</button>
@@ -351,6 +351,36 @@
 
     observe();
   }
+
+  /* ---------- Переходи між сторінками: ілюстрація картки «перетікає» на сторінку товару ---------- */
+  const productIdFrom = url => {
+    try {
+      const u = new URL(url, location.href);
+      return /product\.html$/.test(u.pathname) ? u.searchParams.get('id') : null;
+    } catch (e) { return null; }
+  };
+  const cardMedia = id => id ? document.querySelector(`.card[data-id="${CSS.escape(id)}"] .card-media`) : null;
+  const clearArtNames = () => document.querySelectorAll('[data-vt-art]').forEach(el => {
+    el.style.viewTransitionName = ''; el.removeAttribute('data-vt-art');
+  });
+  window.addEventListener('pageswap', e => {
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    const media = cardMedia(productIdFrom(e.activation.entry.url));
+    if (!media) return; // зі сторінки товару до списку ілюстрація галереї зберігає імʼя для зворотного переходу
+    clearArtNames();
+    media.style.viewTransitionName = 'product-art';
+    media.setAttribute('data-vt-art', '');
+  });
+  window.addEventListener('pagereveal', e => {
+    // повернення зі сторінки товару до списку: картка приймає ілюстрацію назад
+    if (!e.viewTransition || document.querySelector('.gallery')) return;
+    const from = window.navigation && navigation.activation && navigation.activation.from;
+    const media = from ? cardMedia(productIdFrom(from.url)) : null;
+    if (!media) return;
+    media.style.viewTransitionName = 'product-art';
+    media.setAttribute('data-vt-art', '');
+    e.viewTransition.finished.finally(clearArtNames);
+  });
 
   window.Kremnii = { fmt, byId, catById, esc, productCard, badges, stockLabel, plural, observe, addToCart, icons, PRODUCTS, CATS };
 

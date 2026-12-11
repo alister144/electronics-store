@@ -13,6 +13,10 @@
   <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="js/data.js" defer blocking="render"></script>
+  <script src="js/art.js" defer blocking="render"></script>
+  <script src="js/main.js" defer blocking="render"></script>
+  <script src="js/services.js" defer blocking="render"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до вмісту</a>
@@ -54,15 +58,15 @@
     <div>
       <section class="panel" id="delivery" aria-labelledby="delivery-title" data-reveal>
         <h2 id="delivery-title">Доставка</h2>
-        <p>Відправляємо щодня, крім неділі. Товари з позначкою «Під замовлення» надходять на склад за 3–5 днів, після чого діють звичайні терміни.</p>
+        <p>Відправляємо щодня, крім неділі. Кур’єр по Києву приїде в день замовлення, якщо оформити його до 16:00. Товари «Під замовлення» надходять на склад за 3–5 днів.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Таблиця способів доставки">
           <table class="data-table">
-            <thead><tr><th scope="col">Спосіб</th><th scope="col">Термін</th><th scope="col">Вартість</th></tr></thead>
+            <thead><tr><th scope="col">Спосіб</th><th scope="col">Коли отримаєте</th><th scope="col" class="num">Вартість</th></tr></thead>
             <tbody>
-              <tr><td>Самовивіз з магазину</td><td>через 2 години після замовлення</td><td>безкоштовно</td></tr>
-              <tr><td>Кур’єр по Києву</td><td>у день замовлення, якщо до 16:00</td><td>150&nbsp;₴</td></tr>
-              <tr><td>Відділення пошти або поштомат</td><td>1–2 дні</td><td>за тарифом перевізника</td></tr>
-              <tr><td>Адресна доставка по Україні</td><td>1–3 дні</td><td>від 90&nbsp;₴</td></tr>
+              <tr><td>Самовивіз з магазину</td><td>через 2 години</td><td class="num">0&nbsp;₴</td></tr>
+              <tr><td>Кур’єр по Києву</td><td>у день замовлення</td><td class="num">150&nbsp;₴</td></tr>
+              <tr><td>Відділення пошти або поштомат</td><td>за 1–2 дні</td><td class="num">від 70&nbsp;₴</td></tr>
+              <tr><td>Адресна доставка по Україні</td><td>за 1–3 дні</td><td class="num">від 90&nbsp;₴</td></tr>
             </tbody>
           </table>
         </div>
@@ -77,7 +81,7 @@
           <li><b>Оплата частинами</b><span>Від 3 до 10 платежів без переплати для покупок від 5&nbsp;000&nbsp;₴.</span></li>
           <li><b>Для компаній</b><span>Безготівковий рахунок з ПДВ і видаткові документи.</span></li>
         </ul>
-        <p class="note" style="color:#4A3A10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Цей сайт — навчальний проєкт: онлайн-оплата не підключена, і сайт не запитує платіжних чи особистих даних.</span></p>
+        <p class="note" style="color:#4A3A10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Онлайн-оплата на сайті не підключена, і сайт не запитує платіжних чи особистих даних.</span></p>
       </section>
 
       <section class="panel" id="warranty" aria-labelledby="warranty-title" data-reveal>
@@ -92,16 +96,17 @@
 
       <section class="panel" id="setup" aria-labelledby="setup-title" data-reveal>
         <h2 id="setup-title">Налаштування техніки</h2>
-        <p>Майстер зробить усе під час отримання, поки ви п’єте каву в шоурумі. Під час покупки смартфона перенесення даних безкоштовне.</p>
+        <p>Майстер зробить усе під час отримання техніки. Послуги впорядковано за тривалістю; під час покупки смартфона перенесення даних безкоштовне.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Таблиця цін на послуги">
-          <table class="data-table">
-            <thead><tr><th scope="col">Послуга</th><th scope="col">Час</th><th scope="col">Ціна</th></tr></thead>
+          <table class="data-table data-table-num">
+            <colgroup><col><col class="col-num"><col class="col-num"></colgroup>
+            <thead><tr><th scope="col">Послуга</th><th scope="col" class="num">Тривалість, хв</th><th scope="col" class="num">Ціна, ₴</th></tr></thead>
             <tbody>
-              <tr><td>Перенесення даних зі старого телефона</td><td>30–60 хв</td><td>300&nbsp;₴</td></tr>
-              <tr><td>Захисне скло з поклейкою</td><td>15 хв</td><td>350&nbsp;₴</td></tr>
-              <tr><td>Перше налаштування ноутбука та встановлення програм</td><td>1–2 год</td><td>450&nbsp;₴</td></tr>
-              <tr><td>Налаштування консолі та облікових записів</td><td>30 хв</td><td>300&nbsp;₴</td></tr>
-              <tr><td>Чистка й діагностика ноутбука</td><td>1 день</td><td>600&nbsp;₴</td></tr>
+              <tr><td>Захисне скло з поклейкою</td><td class="num">15</td><td class="num">350</td></tr>
+              <tr><td>Налаштування консолі та облікових записів</td><td class="num">30</td><td class="num">300</td></tr>
+              <tr><td>Перенесення даних зі старого телефона</td><td class="num">60</td><td class="num">300</td></tr>
+              <tr><td>Чистка ноутбука від пилу із заміною термопасти</td><td class="num">90</td><td class="num">600</td></tr>
+              <tr><td>Перше налаштування ноутбука та встановлення програм</td><td class="num">120</td><td class="num">450</td></tr>
             </tbody>
           </table>
         </div>
@@ -173,16 +178,12 @@
         </ul>
       </div>
     </div>
-    <p class="footer-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Навчальний проєкт з дисципліни «Інтернет-технології в бізнесі». Магазин «Кремній», товари, ціни й контакти вигадані. Замовлення не приймаються, оплата не здійснюється.</span></p>
+    <p class="footer-notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Магазин «Кремній», товари, ціни й контакти вигадані. Замовлення не приймаються, оплата не здійснюється.</span></p>
     <div class="footer-bottom">
       <p class="copyright" style="margin:0">© Кузьміч Олексій, 2026, o.kuzmich_frhtb_16_23_b_d@knute.edu.ua</p>
       <p style="margin:0">Ілюстрації та дизайн власні. Шрифти Unbounded, Onest, JetBrains Mono — за ліцензією SIL OFL.</p>
     </div>
   </div>
 </footer>
-<script src="js/data.js" defer></script>
-<script src="js/art.js" defer></script>
-<script src="js/main.js" defer></script>
-<script src="js/services.js" defer></script>
 </body>
 </html>

@@ -788,3 +788,34 @@ main { flex: 1 0 auto; }
   .week-axis span:nth-child(odd) { visibility: hidden; }
   .depts > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Числові колонки таблиць: одиниці в заголовку, значення вирівняні праворуч */
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table .col-num { width: 9rem; }
+.data-table-num tbody td.num { font-weight: 600; }
+.data-table-num tbody td:first-child { padding-right: 1.5rem; }
+@media (max-width: 640px) {
+  .data-table .col-num { width: 3.6rem; }
+  .data-table thead th.num { white-space: normal; font-size: .8125rem; }
+  .data-table-num tbody td:first-child { padding-right: .75rem; }
+  .panel { padding-inline: 1.1rem; }
+}
+
+/* Переваги на сторінці товару: компактні рядки */
+.perks li { align-items: center; }
+
+/* ---------- Переходи між сторінками (View Transitions API) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  main { view-transition-name: page-main; }
+  ::view-transition-group(site-header) { z-index: 2; animation-duration: .3s; }
+  ::view-transition-group(product-art) { z-index: 3; animation-duration: .42s; animation-timing-function: var(--ease); }
+  ::view-transition-old(page-main) { animation: vt-out .16s ease-in both; }
+  ::view-transition-new(page-main) { animation: vt-in .36s var(--ease) both; }
+  ::view-transition-old(product-art), ::view-transition-new(product-art) { height: 100%; object-fit: cover; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+}
+/* під час переходу «летить» лише ілюстрація з тлом, без бейджів */
+.card-media[data-vt-art] .badge { visibility: hidden; }

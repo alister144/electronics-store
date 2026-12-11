@@ -41,7 +41,7 @@
       </ol></nav>
 
       <div class="product-layout">
-        <div class="gallery" style="--tint:${cat.tint}">
+        <div class="gallery" style="--tint:${cat.tint};view-transition-name:product-art" data-vt-art>
           ${K.badges(p)}
           <div id="pd-art">${window.deviceArt(p.art, p.colors[0].hex, `${p.name}, колір ${p.colors[0].name.toLowerCase()}`)}</div>
         </div>
@@ -73,9 +73,9 @@
           </div>
 
           <ul class="perks">
-            <li>${icon('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')}<div><b>${freeShip ? 'Безкоштовна доставка' : 'Доставка від 90 ₴'}</b><br><span>По Києву сьогодні, по Україні за 1–2 дні</span></div></li>
-            <li>${icon('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>')}<div><b>Гарантія ${warranty} місяців</b><br><span>Обслуговування в нашому сервісному центрі</span></div></li>
-            <li>${icon('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}<div><b>14 днів на повернення</b><br><span>Якщо модель не підійде, повернемо гроші</span></div></li>
+            <li>${icon('<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')}<b>${freeShip ? 'Безкоштовна доставка за 1–2 дні' : 'Доставка за 1–2 дні, від 70 ₴'}</b></li>
+            <li>${icon('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>')}<b>Гарантія ${warranty} ${K.plural(warranty, 'місяць', 'місяці', 'місяців')}</b></li>
+            <li>${icon('<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>')}<b>14 днів на повернення</b></li>
           </ul>
         </div>
       </div>
